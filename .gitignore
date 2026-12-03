@@ -1,0 +1,44 @@
+# Үлкен орнатқыш және жергілікті тексеру қалталары
+*.msi
+lab1_lo_runtime/
+lab1_render_qa/
+
+# Құрастыру нәтижесі (python make_netlify.py қайта жасайды)
+netlify-deploy/
+
+# Жергілікті баптаулар мен уақытша файлдар
+.claude/
+__pycache__/
+*.pyc
+~$*.docx
+Thumbs.db
+desktop.ini
+
+# Жұмыс жазбалары және әдістемелік нұсқаулық мәтіні
+AGENT_BRIEF.md
+NOTES_lab*.md
+docs/methodichka.txt
+
+# Ескі нұсқалар (қазіргі сайтта қолданылмайды)
+_legacy/
+assets/
+*.mp4
+apple.css
+final-dark.css
+home.css
+home-bright.css
+home-normal.css
+lab-left.css
+lab2-design.css
+labs-content.css
+liquid-glass.css
+premium-lab.css
+premium-lab-large.css
+qa.css
+readable-type.css
+scene3d.css
+scene3d.js
+style.css
+video-scroll.css
+morph.js
+parallax.js

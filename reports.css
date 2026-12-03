@@ -1,0 +1,45 @@
+/* Есептер беті: тізім және браузердегі Word-көрсеткіш */
+:root { --bg: #070a0c; --ink: #eaf3f6; --soft: #9fb4bb; --accent: #7ff0d0; --head: 'Manrope', 'Segoe UI', Arial, sans-serif; --mono: 'Space Grotesk', 'Manrope', sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 500 16px/1.55 var(--head); }
+a { color: inherit; }
+
+.r-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px max(5vw, 16px); }
+.r-back { font: 800 15px var(--head); text-decoration: none; }
+.r-back:hover { color: var(--accent); }
+.r-nav span { font: 700 11px var(--mono); letter-spacing: .16em; color: var(--soft); text-transform: uppercase; text-align: right; }
+
+.r-main { width: min(1100px, 100%); margin: 0 auto; padding: 10px max(5vw, 16px) 80px; }
+.r-kicker { margin: 0 0 14px; font: 700 12px var(--mono); letter-spacing: .2em; color: var(--accent); text-transform: uppercase; }
+.r-hero h1 { margin: 0 0 18px; font: 800 clamp(36px, 6vw, 72px)/1.02 var(--head); letter-spacing: -.04em; }
+.r-hero h1 em { font-style: normal; color: var(--accent); }
+.r-meta { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 0 0 40px; color: var(--soft); }
+.r-meta b { color: var(--ink); }
+
+.r-list { display: grid; gap: 12px; }
+.r-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; padding: 18px 20px; border-radius: 18px; background: #0b1419; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
+.r-card .no { font: 700 13px var(--mono); letter-spacing: .1em; color: var(--c); }
+.r-card h2 { margin: 0 0 4px; font: 800 clamp(16px, 1.8vw, 20px)/1.25 var(--head); letter-spacing: -.01em; }
+.r-card p { margin: 0; font-size: 14px; color: var(--soft); }
+.r-acts { display: flex; gap: 8px; }
+.r-acts button, .r-acts a, .r-bar a, .r-bar button { appearance: none; border: 0; cursor: pointer; padding: 10px 16px; border-radius: 999px; font: 700 13px var(--head); text-decoration: none; white-space: nowrap; }
+.r-acts button { background: var(--c); color: #061015; }
+.r-acts a { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
+.r-acts button:hover, .r-acts a:hover { filter: brightness(1.12); }
+
+.r-viewer { margin-top: 40px; border-radius: 22px; background: #0b1419; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); overflow: hidden; }
+.r-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; background: #0d181e; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.r-bar b { font: 800 15px var(--head); }
+.r-bar div { display: flex; gap: 8px; }
+.r-bar a { background: var(--accent); color: #061015; }
+.r-bar button { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
+.r-status { padding: 20px; color: var(--soft); }
+.r-status:empty { display: none; }
+.r-doc { overflow-x: auto; background: #d9dee1; }
+.r-doc .docx-wrapper { background: #d9dee1; padding: 24px 0; }
+.r-doc .docx-wrapper > section.docx { box-shadow: 0 6px 24px rgba(0, 0, 0, .25); margin-bottom: 24px; }
+
+@media (max-width: 700px) {
+  .r-card { grid-template-columns: 1fr; gap: 10px; }
+  .r-nav span { display: none; }
+}

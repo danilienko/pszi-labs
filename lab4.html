@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070a0c" />
+  <title>Зертханалық жұмыс №4 · Қолжетімділікті басқару</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="lab.css" />
+  <script src="boot.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+      "animejs": "https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/modules/index.js",
+      "animejs/adapters/three": "https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/modules/adapters/three/index.js"
+    }
+  }
+  </script>
+</head>
+<body data-lab="4">
+  <header class="lab-nav">
+    <a class="brand" href="index.html">Мансур Данил</a>
+    <nav class="lab-pager" aria-label="Зертханалық жұмыстар">
+      <a href="lab1.html">1</a><a href="lab2.html">2</a><a href="lab3.html">3</a><a class="on" href="lab4.html">4</a><a href="lab5.html">5</a><a href="lab6.html">6</a>
+    </nav>
+    <span class="sub">Рөлдік қолжетімділік</span>
+  </header>
+  <div id="scene3d" aria-hidden="true"><canvas></canvas></div>
+  <main id="stage">
+    <section class="step" data-title="Қолжетімділікті басқару"><div class="step-copy"><p class="kicker">Зертханалық жұмыс №4 · Оқу ұйымы</p><h1>Қолжетімділікті <em>басқару</em></h1><p class="lead">Кім кірді, кім екенін қалай дәлелдеді және қандай әрекетке құқылы? Үш қақпа әр сұрауды тексереді.</p><button class="btn" type="button" data-next>Бастау <span>↓</span></button></div></section>
+    <section class="step" data-title="Үш тексеру"><div class="step-copy"><p class="kicker">01 · Шешім жолы</p><h2>Атау → дәлел → <em>рұқсат</em></h2><p class="lead">Сәйкестендіру есептік жазбаны атайды. Аутентификация тұлғаны растайды. Авторизация рөл мен операцияны салыстырады.</p></div></section>
+    <section class="step" data-title="Алты рөл"><div class="step-copy"><p class="kicker">02 · Міндетке сай құқық</p><h2>Алты <em>қызметтік рөл</em></h2><p class="lead">Пайдаланушы, оператор, бөлім басшысы, жүйе әкімшісі, қауіпсіздік әкімшісі және аудитор бірін-бірі алмастырмайды.</p></div></section>
+    <section class="step" data-title="Бес ресурс"><div class="step-copy"><p class="kicker">03 · №2 жұмыстың активтері</p><h2>Бес <em>қорғалатын ресурс</em></h2><p class="lead">Студенттер дерекқоры, электрондық журнал, қаржы құжаттары, оқу порталы және қауіпсіздік журналдары ортақ жобаға кіреді.</p></div></section>
+    <section class="step" data-title="Алты операция"><div class="step-copy"><p class="kicker">04 · Құқықтың түрі</p><h2>Бір ресурс, <em>алты операция</em></h2><div class="s-chips"><span class="s-chip">Оқу</span><span class="s-chip">Құру</span><span class="s-chip">Өзгерту</span><span class="s-chip">Жою</span><span class="s-chip">Бекіту</span><span class="s-chip">Әкімшілендіру</span></div></div></section>
+    <section class="step" data-title="Рөлдік матрица"><div class="step-copy"><p class="kicker">05 · RBAC</p><h2>Рұқсат <em>матрицада</em> анықталады</h2><p class="lead">Жарық ұяшық рұқсатты білдіреді. Қалған әрекеттер әдепкіде жабық. Құқық адамға емес, қызметтік рөлге беріледі.</p></div></section>
+    <section class="step" data-title="Құқық негіздемесі"><div class="step-copy"><p class="kicker">06 · Ең аз құқық</p><h2>Әр құқықтың <em>себебі бар</em></h2><p class="lead">Оператор жазбаны енгізеді, басшы оны бекітеді, аудитор ізін оқиды. Қажетсіз өкілеттік берілмейді.</p></div></section>
+    <section class="step" data-title="Міндеттерді бөлу"><div class="step-copy"><p class="kicker">07 · Қайшылықты болдырмау</p><h2>Бір адам <em>өзіне өзі бекітпейді</em></h2><p class="lead">Құру мен бекіту, әкімшілендіру мен аудит бөлек. Бұл ұрланған тіркелгі, артық құқық және өкілеттікті өсіру қаупін шектейді.</p></div></section>
+    <section class="step" data-title="MFA және PAM"><div class="step-copy"><p class="kicker">08 · Күшейтілген бақылау</p><h2>Артықшылыққа <em>қосымша дәлел</em></h2><p class="lead">Барлық рөлге MFA керек. Жүйе және қауіпсіздік әкімшілері үшін қысқа сессия мен PAM қолданылады.</p></div></section>
+    <section class="step" data-title="Есептік жазба циклі"><div class="step-copy"><p class="kicker">09 · Қызметкердің жолы</p><h2>Ашу → өзгерту → <em>тоқтату</em></h2><p class="lead">Қабылдау, ауыстыру және жұмыстан шығару оқиғалары құқықты өзгертеді. Әр тоқсанда қайта қарау жүргізіледі.</p></div></section>
+    <section class="step" data-title="Аудит журналы"><div class="step-copy"><p class="kicker">10 · Бақылау ізі</p><h2>Әр шешім <em>журналға түседі</em></h2><p class="lead">Кіру, MFA, рөл өзгерісі, сұрау және әкімшілік әрекет жазылады. Аудитор мен қауіпсіздік әкімшісі ізді қарайды.</p></div></section>
+    <section class="step" data-title="Тест сценарийлері"><div class="step-copy"><p class="kicker">11 · Он екі тексеру</p><h2>Рұқсат пен тыйым <em>сынақтан өтеді</em></h2><p class="lead">Үш пайдаланушының әрқайсысында екі оң және екі теріс сұрау бар. Нәтижені төмендегі қозғалтқыш есептейді.</p><button class="btn" type="button" data-to-after>Қозғалтқышты ашу <span>↓</span></button></div></section>
+  </main>
+  <div class="stage-spacer"></div>
+  <div class="after">
+    <section class="block" style="margin-top:0"><p class="eyebrow">Қолданбалы үлгі · RBAC</p><h2>Қолжетімділік <em>қозғалтқышы</em></h2><p class="lead">Сұрауды таңдаңыз. Шешім матрица, аутентификация және міндеттерді бөлу ережелерінен есептеледі.</p>
+      <div class="console"><section class="console-pane"><label class="console-label" for="lab4-user">Пайдаланушы</label><select class="go-btn" id="lab4-user"></select><label class="console-label" for="lab4-role">Таңдамалы пайдаланушының рөлі</label><select class="go-btn" id="lab4-role"></select><label class="console-label" for="lab4-resource">Ресурс</label><select class="go-btn" id="lab4-resource"></select><label class="console-label" for="lab4-op">Операция</label><select class="go-btn" id="lab4-op"></select><label class="console-label"><input type="checkbox" id="lab4-mfa" checked /> MFA расталды</label><button class="go-btn" id="lab4-run" type="button">Сұрауды тексеру →</button></section>
+      <section class="console-pane alt"><div class="engine-head"><span class="orb"></span><div><p>Қолжетімділік қозғалтқышы</p><b>Рөлдік саясат белсенді</b></div><span class="state" id="lab4-state">КҮТУ РЕЖИМІ</span></div><p class="summary" id="lab4-summary">Сұрауды таңдаңыз</p><div class="verify-list" id="lab4-pipeline"><div class="verify"><span>01</span><div><b>Сәйкестендіру</b><small>Белсенді тіркелгі</small></div><i>○</i></div><div class="verify"><span>02</span><div><b>Аутентификация</b><small>Тұлға және MFA</small></div><i>○</i></div><div class="verify"><span>03</span><div><b>Рөл</b><small>Белгілі қызметтік рөл</small></div><i>○</i></div><div class="verify"><span>04</span><div><b>Міндеттерді бөлу</b><small>Қайшылық жоқ</small></div><i>○</i></div><div class="verify"><span>05</span><div><b>Ең аз құқық</b><small>Матрицадағы операция</small></div><i>○</i></div><div class="verify"><span>06</span><div><b>Журнал</b><small>Шешім тіркеледі</small></div><i>○</i></div></div><div class="result" id="lab4-result" aria-live="polite"><span>◎</span><p>Параметрлерді таңдап, сұрауды жіберіңіз.</p></div></section></div>
+      <h3>Шешімдердің аудит журналы</h3><div class="table-wrap"><table><thead><tr><th>Уақыт</th><th>Пайдаланушы</th><th>Ресурс</th><th>Операция</th><th>Нәтиже</th><th>Ереже</th></tr></thead><tbody id="lab4-audit"><tr><td colspan="6">Әзірге сұрау жоқ.</td></tr></tbody></table></div>
+    </section>
+    <section class="block"><p class="eyebrow">Қызметтік міндеттер</p><h2>Рөлдер және <em>рөлдік матрица</em></h2><p>Әр рөлді ашып, бес ресурс бойынша алты операцияны және құқық негіздемесін қараңыз.</p><div id="lab4-matrix"></div></section>
+    <section class="block"><p class="eyebrow">Тәуелсіз бақылау</p><h2>Міндеттерді <em>бөлу ережелері</em></h2><div id="lab4-rules"></div><h3>Қайшылықты тірі тексеру</h3><p>Бір ресурс пен операцияларды белгілеңіз. Рөл жұптарын да тексеруге болады.</p><label for="lab4-check-resource">Ресурс</label><select id="lab4-check-resource"></select><div id="lab4-check-ops"></div><div id="lab4-check-roles"></div><div class="result" id="lab4-conflict" aria-live="polite"><p>Құқықтарды таңдаңыз.</p></div></section>
+    <section class="block"><p class="eyebrow">Қосымша қорғаныс</p><h2>Аутентификация және <em>MFA талаптары</em></h2><div class="table-wrap"><table><thead><tr><th>Рөл</th><th>MFA</th><th>Сессия бақылауы</th><th>PAM</th></tr></thead><tbody id="lab4-auth-table"></tbody></table></div></section>
+    <section class="block"><p class="eyebrow">Қызметкердің өзгерісі</p><h2>Есептік жазба <em>өмірлік циклі</em></h2><div class="s-chips"><span class="s-chip">Қабылдау және ашу →</span><span class="s-chip">Ауыстыру және өзгерту →</span><span class="s-chip">Мерзімді қайта қарау →</span><span class="s-chip">Шығару және бұғаттау →</span><span class="s-chip">Жою</span></div><div class="table-wrap"><table><thead><tr><th>Кезең</th><th>Түрткі</th><th>Жауапты</th><th>Әрекет</th></tr></thead><tbody id="lab4-life-table"></tbody></table></div></section>
+    <section class="block"><p class="eyebrow">Бақылау ізі</p><h2>Журналдау <em>оқиғалары</em></h2><div class="table-wrap"><table><thead><tr><th>Оқиға</th><th>Дереккөз</th><th>Бақылаушы</th><th>Сақтау</th></tr></thead><tbody id="lab4-log-table"></tbody></table></div></section>
+    <section class="block"><p class="eyebrow">Саясатты тексеру</p><h2>Тест <em>сценарийлері</em></h2><button class="go-btn" id="lab4-run-tests" type="button">Барлығын іске қосу</button><div class="table-wrap"><table><thead><tr><th>Пайдаланушы</th><th>Сұрау</th><th>Күтілгені</th><th>Нақтысы</th><th>Сәйкестік</th></tr></thead><tbody id="lab4-tests"></tbody></table></div></section>
+    <section class="block"><p class="eyebrow">Есептің қорытынды бөлімі</p><h2>Бақылау сұрақтары</h2><div class="qa-list">
+      <article><span>01</span><div><h3>Сәйкестендіру, аутентификация және авторизацияның айырмашылығы қандай?</h3><p>Сәйкестендіру пайдаланушының қай тіркелгі екенін атайды. Аутентификация сол адамның тіркелгі иесі екенін дәлелдейді. Авторизация расталған адамға ресурс пен операция бойынша рұқсат барын тексереді.</p></div></article>
+      <article><span>02</span><div><h3>Ең аз артықшылық қағидаты қалай іске асырылады?</h3><p>Әр рөлге тек қызметтік міндетіне қажет операциялар беріледі. Қалған операцияларға әдепкіде тыйым салынады. Құқықтар лауазым өзгергенде жаңартылып, әр тоқсанда қайта қаралады.</p></div></article>
+      <article><span>03</span><div><h3>RBAC және ABAC модельдері қандай жағдайларда тиімді?</h3><p>RBAC тұрақты лауазымдар мен міндеттері анық ұйымға қолайлы. ABAC рұқсатты құрылғы, уақыт, орын немесе дерек белгісіне қарай өзгерту қажет кезде тиімді. Оқу ұйымында негізгі құқықты RBAC береді, ал сезімтал әрекетке қосымша шартты ABAC тексере алады.</p></div></article>
+      <article><span>04</span><div><h3>Міндеттерді бөлу не үшін қажет?</h3><p>Міндеттерді бөлу бір адамның қауіпті әрекетті өз бетімен аяқтауына жол бермейді. Мысалы, оператор жазбаны құрса, оны бөлім басшысы бекітеді. Бұл қателікті, алаяқтықты және ұрланған тіркелгінің зиянын азайтады.</p></div></article>
+      <article><span>05</span><div><h3>MFA қандай қауіптерді азайтады және қандай қауіптерді толық жоймайды?</h3><p>MFA құпиясөз ұрланғанда бөтен адамның кіру мүмкіндігін азайтады. Ол фишингтің кей түріне және қайталанған құпиясөзге қарсы қосымша кедергі болады. Бірақ зиянды әрекет жасаған заңды пайдаланушыны немесе ұрланған белсенді сессияны өздігінен тоқтатпайды.</p></div></article>
+      <article><span>06</span><div><h3>Артықшылықты есептік жазбаларды неге бөлек бақылау керек?</h3><p>Артықшылықты тіркелгі жүйе баптауын өзгертіп, көп ресурсқа әсер ете алады. Сондықтан оған MFA, қысқа сессия, PAM және әрекет жазбасы қажет. Жүйе әкімшісі мен қауіпсіздік әкімшісінің міндеттері бөлек сақталады.</p></div></article>
+      <article><span>07</span><div><h3>Қолжетімділік құқықтарын мерзімді қайта қарау қалай жүргізіледі?</h3><p>Әр тоқсанда бөлім басшысы қызметкердің ағымдағы міндетін берілген құқықпен салыстырады. Ауыстырылған не жұмыстан кеткен адамның ескі құқығы қайтарылады. Аудитор өзгерістер мен бекітулерді журнал арқылы тексереді.</p></div></article>
+    </div><div class="conclusion"><p class="eyebrow">Қорытынды және ұсынымдар</p><p>Оқу ұйымының бес ресурсына алты рөл бойынша ең аз құқық берілді. Құру мен бекіту, әкімшілендіру мен аудит бөлінді; сезімтал рөлдерге MFA және күшейтілген сессия бақылауы белгіленді. Ұсыным: құқықтарды әр тоқсанда қайта қарап, барлық шешімді журналда және әкімшілік әрекеттерді тәуелсіз аудитте бақылау.</p></div></section>
+    <a class="lab-link" href="reports.html#lab4"><div><small>Word есебі (.docx)</small><b>№4 есепті оқу немесе жүктеп алу</b></div><i>↗</i></a>
+    <a class="lab-link" href="lab5.html"><div><small>Келесі зертханалық жұмыс</small><b>№5 · Қорғалған желілік архитектура</b></div><i>→</i></a>
+  </div>
+  <script type="module" src="labs/lab4.js"></script>
+  <script type="module" src="labs/lab4-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070a0c" />
+  <title>Ақпаратты қорғау жүйелерін жобалау · Зертханалық жұмыстар</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="hub.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+      "animejs": "https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/modules/index.js",
+      "animejs/adapters/three": "https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/modules/adapters/three/index.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="hub3d" aria-hidden="true"></canvas>
+  <div class="plabels"></div>
+  <div class="ptip"></div>
+  <div class="hub">
+    <header class="hub-head"><b>Мансур Данил</b><span>Ақпаратты қорғау жүйелерін жобалау</span></header>
+    <section class="hub-hero">
+      <h1>Зертханалық <em>жұмыстар</em></h1>
+      <p>Алты планета: әрқайсысы бір зертханалық жұмыс. Планетаны таңдаңыз.</p>
+    </section>
+    <nav class="cards" aria-label="Зертханалық жұмыстар">
+      <a class="card" style="--c:#5fd4ff" href="lab1.html"><span class="no">01</span><span class="tag">Тақырып</span><h2>Ақпараттық қауіпсіздік терминдері мен анықтамаларын талдау</h2><em>Нәтиже: ISO/IEC 27000 терминдері бойынша глоссарий</em><span class="go">→</span></a>
+      <a class="card" style="--c:#7ff0d0" href="lab2.html"><span class="no">02</span><span class="tag">Тақырып</span><h2>Ақпараттық активтерді түгендеу және жіктеу</h2><em>Нәтиже: активтер тізілімі және қорғау талаптары</em><span class="go">→</span></a>
+      <a class="card" style="--c:#ff7a8a" href="lab3.html"><span class="no">03</span><span class="tag">Тақырып</span><h2>Қауіптер мен ықтимал бұзушыны модельдеу</h2><em>Нәтиже: қауіптер моделі және шабуыл сценарийлері</em><span class="go">→</span></a>
+      <a class="card" style="--c:#a58bff" href="lab4.html"><span class="no">04</span><span class="tag">Тақырып</span><h2>Сәйкестендіру және қолжетімділікті басқару жүйесін жобалау</h2><em>Нәтиже: рөлдік матрица және MFA шешімі</em><span class="go">→</span></a>
+      <a class="card" style="--c:#6aa8ff" href="lab5.html"><span class="no">05</span><span class="tag">Тақырып</span><h2>Қорғалған желілік архитектураны жобалау</h2><em>Нәтиже: сегменттеу сызбасы және трафик ережелері</em><span class="go">→</span></a>
+      <a class="card" style="--c:#ffb86b" href="lab6.html"><span class="no">06</span><span class="tag">Тақырып</span><h2>АКТ үздіксіздігі және апаттан кейін қалпына келтіру</h2><em>Нәтиже: BIA, RTO/RPO және қалпына келтіру жоспары</em><span class="go">→</span></a>
+    </nav>
+    <a class="hub-reports" href="reports.html"><span>Word есептері</span><b>Барлық 6 есепті оқу және жүктеу →</b></a>
+  </div>
+  <script type="module" src="hub.js"></script>
+  <script type="module" src="hub3d.js"></script>
+</body>
+</html>

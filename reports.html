@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070a0c" />
+  <title>Зертханалық есептер · Мансур Д.К.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="reports.css" />
+</head>
+<body>
+  <header class="r-nav">
+    <a class="r-back" href="index.html">← Басты бет</a>
+    <span>Ақпаратты қорғау жүйелерін жобалау</span>
+  </header>
+
+  <main class="r-main">
+    <section class="r-hero">
+      <p class="r-kicker">Word (.docx) есептері</p>
+      <h1>Зертханалық <em>есептер</em></h1>
+      <p class="r-meta"><span>Тапсырған: <b>Мансур Д.К.</b></span><span>Тобы: <b>СИБ-23-3</b></span><span>Қабылдаған: <b>Шегетаева А.К.</b></span></p>
+    </section>
+
+    <div class="r-list">
+      <article class="r-card" id="lab1" style="--c:#5fd4ff"><span class="no">01</span><div><h2>Ақпараттық қауіпсіздік терминдері мен анықтамаларын талдау</h2><p>ISO/IEC 27000 сериясы, глоссарий, жадынама</p></div><div class="r-acts"><button type="button" data-open="1">Оқу</button><a href="reports/esep-1.docx" download="Есеп №1 Мансур Д.К. СИБ-23-3.docx">.docx</a></div></article>
+      <article class="r-card" id="lab2" style="--c:#7ff0d0"><span class="no">02</span><div><h2>Ақпараттық активтерді түгендеу және жіктеу</h2><p>12 актив, CIA бағалауы, тәуелділік, қорғау талаптары</p></div><div class="r-acts"><button type="button" data-open="2">Оқу</button><a href="reports/esep-2.docx" download="Есеп №2 Мансур Д.К. СИБ-23-3.docx">.docx</a></div></article>
+      <article class="r-card" id="lab3" style="--c:#ff7a8a"><span class="no">03</span><div><h2>Қауіптер мен ықтимал бұзушыны модельдеу</h2><p>DFD, сенім шекаралары, STRIDE, 12 қауіп, тәуекел матрицасы</p></div><div class="r-acts"><button type="button" data-open="3">Оқу</button><a href="reports/esep-3.docx" download="Есеп №3 Мансур Д.К. СИБ-23-3.docx">.docx</a></div></article>
+      <article class="r-card" id="lab4" style="--c:#a58bff"><span class="no">04</span><div><h2>Сәйкестендіру және қолжетімділікті басқару жүйесін жобалау</h2><p>Рөлдік матрица, SoD, MFA/PAM, өмірлік цикл, тесттер</p></div><div class="r-acts"><button type="button" data-open="4">Оқу</button><a href="reports/esep-4.docx" download="Есеп №4 Мансур Д.К. СИБ-23-3.docx">.docx</a></div></article>
+      <article class="r-card" id="lab5" style="--c:#6aa8ff"><span class="no">05</span><div><h2>Қорғалған желілік архитектураны жобалау</h2><p>6 аймақ, 23 ереже, әкімшілік кіру, 3 шабуыл талдауы</p></div><div class="r-acts"><button type="button" data-open="5">Оқу</button><a href="reports/esep-5.docx" download="Есеп №5 Мансур Д.К. СИБ-23-3.docx">.docx</a></div></article>
+      <article class="r-card" id="lab6" style="--c:#ffb86b"><span class="no">06</span><div><h2>АКТ үздіксіздігі және апаттан кейін қалпына келтіру</h2><p>BIA, RTO/RPO, 3-2-1, 5 сценарий, жаттығу</p></div><div class="r-acts"><button type="button" data-open="6">Оқу</button><a href="reports/esep-6.docx" download="Есеп №6 Мансур Д.К. СИБ-23-3.docx">.docx</a></div></article>
+    </div>
+
+    <section class="r-viewer" id="viewer" hidden>
+      <div class="r-bar"><b id="viewer-title">Есеп</b><div><a id="viewer-dl" href="#" download>Жүктеп алу</a><button type="button" id="viewer-close">Жабу ✕</button></div></div>
+      <div class="r-status" id="viewer-status">Жүктелуде…</div>
+      <div class="r-doc" id="viewer-doc"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docx-preview@0.3.7/dist/docx-preview.min.js"></script>
+  <script src="reports.js"></script>
+</body>
+</html>

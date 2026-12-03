@@ -1,0 +1,519 @@
+{
+  "ROLES": [
+    {
+      "id": "user",
+      "name": "Пайдаланушы",
+      "description": "Оқытушы электрондық журналдағы оқу жазбаларын қарайды.",
+      "mfa": true,
+      "privileged": false,
+      "session": "Қалыпты, 30 минут",
+      "pam": false
+    },
+    {
+      "id": "operator",
+      "name": "Оператор",
+      "description": "Тіркеуші офис операторы студент жазбасын енгізеді.",
+      "mfa": true,
+      "privileged": false,
+      "session": "15 минут, қайта растау",
+      "pam": false
+    },
+    {
+      "id": "manager",
+      "name": "Бөлім басшысы",
+      "description": "Оқу және қаржы құжаттарын бекітеді.",
+      "mfa": true,
+      "privileged": false,
+      "session": "15 минут, қайта растау",
+      "pam": false
+    },
+    {
+      "id": "sysadmin",
+      "name": "Жүйе әкімшісі",
+      "description": "Оқу порталының техникалық жұмысын басқарады.",
+      "mfa": true,
+      "privileged": true,
+      "session": "10 минут, әрекет жазбасы",
+      "pam": true
+    },
+    {
+      "id": "secadmin",
+      "name": "Қауіпсіздік әкімшісі",
+      "description": "Қауіпсіздік саясаты мен журнал сақтауын басқарады.",
+      "mfa": true,
+      "privileged": true,
+      "session": "10 минут, әрекет жазбасы",
+      "pam": true
+    },
+    {
+      "id": "auditor",
+      "name": "Аудитор",
+      "description": "Бақылау іздерін тәуелсіз оқып, сәйкестікті тексереді.",
+      "mfa": true,
+      "privileged": false,
+      "session": "15 минут, қайта растау",
+      "pam": false
+    }
+  ],
+  "RESOURCES": [
+    {
+      "id": "students",
+      "name": "Студенттер дерекқоры",
+      "assetId": "A01"
+    },
+    {
+      "id": "grades",
+      "name": "Электрондық журнал",
+      "assetId": "A02"
+    },
+    {
+      "id": "finance",
+      "name": "Қаржы құжаттары",
+      "assetId": "A03"
+    },
+    {
+      "id": "portal",
+      "name": "Оқу порталын әкімшілендіру",
+      "assetId": "A04"
+    },
+    {
+      "id": "logs",
+      "name": "Қауіпсіздік және аудит журналдары",
+      "assetId": null
+    }
+  ],
+  "OPS": [
+    {
+      "id": "read",
+      "name": "Оқу"
+    },
+    {
+      "id": "create",
+      "name": "Құру"
+    },
+    {
+      "id": "edit",
+      "name": "Өзгерту"
+    },
+    {
+      "id": "delete",
+      "name": "Жою"
+    },
+    {
+      "id": "approve",
+      "name": "Бекіту"
+    },
+    {
+      "id": "admin",
+      "name": "Әкімшілендіру"
+    }
+  ],
+  "MATRIX": {
+    "user": {
+      "students": {
+        "ops": [],
+        "why": "Бұл қызметке осы ресурс қажет емес."
+      },
+      "grades": {
+        "ops": [
+          "read"
+        ],
+        "why": "Оқытушы бекітілген оқу жазбасын қарайды."
+      },
+      "finance": {
+        "ops": [],
+        "why": "Бұл қызметке осы ресурс қажет емес."
+      },
+      "portal": {
+        "ops": [],
+        "why": "Бұл қызметке осы ресурс қажет емес."
+      },
+      "logs": {
+        "ops": [],
+        "why": "Бұл қызметке осы ресурс қажет емес."
+      }
+    },
+    "operator": {
+      "students": {
+        "ops": [
+          "read",
+          "create",
+          "edit"
+        ],
+        "why": "Тіркеуші офис деректі оқып, студентті тіркеп, қатені түзетеді."
+      },
+      "grades": {
+        "ops": [
+          "read",
+          "create",
+          "edit"
+        ],
+        "why": "Оператор оқу жазбасын оқып, жобасын құрып, қатесін түзетеді."
+      },
+      "finance": {
+        "ops": [],
+        "why": "Бұл қызметке осы ресурс қажет емес."
+      },
+      "portal": {
+        "ops": [],
+        "why": "Бұл қызметке осы ресурс қажет емес."
+      },
+      "logs": {
+        "ops": [],
+        "why": "Бұл қызметке осы ресурс қажет емес."
+      }
+    },
+    "manager": {
+      "students": {
+        "ops": [
+          "read",
+          "approve"
+        ],
+        "why": "Басшы студент дерегінің өзгерісін тексеріп, бекітеді."
+      },
+      "grades": {
+        "ops": [
+          "read",
+          "approve"
+        ],
+        "why": "Басшы оқу жазбасын тәуелсіз бекітеді."
+      },
+      "finance": {
+        "ops": [
+          "read",
+          "approve"
+        ],
+        "why": "Басшы қаржы құжатын қарап, бекітеді."
+      },
+      "portal": {
+        "ops": [],
+        "why": "Бұл қызметке осы ресурс қажет емес."
+      },
+      "logs": {
+        "ops": [],
+        "why": "Бұл қызметке осы ресурс қажет емес."
+      }
+    },
+    "sysadmin": {
+      "students": {
+        "ops": [],
+        "why": "Бұл қызметке осы ресурс қажет емес."
+      },
+      "grades": {
+        "ops": [],
+        "why": "Бұл қызметке осы ресурс қажет емес."
+      },
+      "finance": {
+        "ops": [],
+        "why": "Бұл қызметке осы ресурс қажет емес."
+      },
+      "portal": {
+        "ops": [
+          "read",
+          "edit",
+          "admin"
+        ],
+        "why": "Жүйе әкімшісі баптауды оқып, өзгертіп, порталды әкімшілендіреді."
+      },
+      "logs": {
+        "ops": [],
+        "why": "Бұл қызметке осы ресурс қажет емес."
+      }
+    },
+    "secadmin": {
+      "students": {
+        "ops": [],
+        "why": "Бұл қызметке осы ресурс қажет емес."
+      },
+      "grades": {
+        "ops": [],
+        "why": "Бұл қызметке осы ресурс қажет емес."
+      },
+      "finance": {
+        "ops": [],
+        "why": "Бұл қызметке осы ресурс қажет емес."
+      },
+      "portal": {
+        "ops": [],
+        "why": "Бұл қызметке осы ресурс қажет емес."
+      },
+      "logs": {
+        "ops": [
+          "read",
+          "admin"
+        ],
+        "why": "Қауіпсіздік әкімшісі журналды оқып, сақтау саясатын әкімшілендіреді."
+      }
+    },
+    "auditor": {
+      "students": {
+        "ops": [
+          "read"
+        ],
+        "why": "Аудитор деректі оқып, өзгерістерді салыстырады."
+      },
+      "grades": {
+        "ops": [],
+        "why": "Бұл қызметке осы ресурс қажет емес."
+      },
+      "finance": {
+        "ops": [
+          "read"
+        ],
+        "why": "Аудитор қаржы құжаттарының ізін тексереді."
+      },
+      "portal": {
+        "ops": [],
+        "why": "Бұл қызметке осы ресурс қажет емес."
+      },
+      "logs": {
+        "ops": [
+          "read"
+        ],
+        "why": "Аудитор оқиғаларды тәуелсіз қарайды."
+      }
+    }
+  },
+  "SOD_RULES": [
+    {
+      "id": "SOD-01",
+      "name": "Құру мен бекітуді бөлу",
+      "description": "Бір ресурсқа құру және бекіту құқығы қатар берілмейді.",
+      "kind": "sameResource",
+      "ops": [
+        "create",
+        "approve"
+      ]
+    },
+    {
+      "id": "SOD-02",
+      "name": "Өзгерту мен бекітуді бөлу",
+      "description": "Бір ресурсқа өзгерту және бекіту құқығы қатар берілмейді.",
+      "kind": "sameResource",
+      "ops": [
+        "edit",
+        "approve"
+      ]
+    },
+    {
+      "id": "SOD-03",
+      "name": "Жою мен бекітуді бөлу",
+      "description": "Қаржы құжатын жою мен бекіту қатар берілмейді.",
+      "kind": "resource",
+      "resource": "finance",
+      "ops": [
+        "delete",
+        "approve"
+      ]
+    },
+    {
+      "id": "SOD-04",
+      "name": "Әкімшілік пен аудитті бөлу",
+      "description": "Әкімшілік құқық пен журналды аудиттеу қатар берілмейді.",
+      "kind": "crossResource",
+      "first": {
+        "resource": "portal",
+        "op": "admin"
+      },
+      "second": {
+        "resource": "logs",
+        "op": "read"
+      }
+    },
+    {
+      "id": "SOD-05",
+      "name": "Әкімші рөлдерін бөлу",
+      "description": "Жүйе және қауіпсіздік әкімшісі рөлдері бір адамға берілмейді.",
+      "kind": "rolePair",
+      "roles": [
+        "sysadmin",
+        "secadmin"
+      ]
+    },
+    {
+      "id": "SOD-06",
+      "name": "Әкімші мен аудиторды бөлу",
+      "description": "Әкімші мен аудитор рөлдері бір адамға берілмейді.",
+      "kind": "rolePair",
+      "roles": [
+        "auditor",
+        "sysadmin"
+      ],
+      "alternative": "secadmin"
+    }
+  ],
+  "LIFECYCLE": [
+    {
+      "stage": "Қабылдау және ашу",
+      "trigger": "Жұмысқа қабылдау бұйрығы",
+      "responsible": "Кадр бөлімі және жүйе әкімшісі",
+      "actions": "Жеке тіркелгі ашу, рөлді басшы бекіту, MFA тіркеу"
+    },
+    {
+      "stage": "Ауыстыру және өзгерту",
+      "trigger": "Лауазым ауысуы",
+      "responsible": "Бөлім басшысы және жүйе әкімшісі",
+      "actions": "Ескі құқықты қайтарып, жаңа рөлді беру"
+    },
+    {
+      "stage": "Мерзімді қайта қарау",
+      "trigger": "Әр тоқсан",
+      "responsible": "Бөлім басшысы және аудитор",
+      "actions": "Құқықты міндетпен салыстырып, артық рұқсатты жою"
+    },
+    {
+      "stage": "Жұмыстан шығару және бұғаттау",
+      "trigger": "Еңбек қатынасының аяқталуы",
+      "responsible": "Кадр бөлімі және жүйе әкімшісі",
+      "actions": "Тіркелгіні дереу бұғаттау, сессияны тоқтату"
+    },
+    {
+      "stage": "Жою",
+      "trigger": "Сақтау мерзімі аяқталуы",
+      "responsible": "Жүйе әкімшісі және аудитор",
+      "actions": "Дерек сақтау талабын тексеріп, тіркелгіні жою"
+    }
+  ],
+  "LOG_EVENTS": [
+    {
+      "event": "Кіру және сәтсіз кіру",
+      "source": "Сәйкестендіру қызметі",
+      "reviewer": "Қауіпсіздік әкімшісі",
+      "retention": "12 ай"
+    },
+    {
+      "event": "MFA растауы немесе қатесі",
+      "source": "MFA қызметі",
+      "reviewer": "Қауіпсіздік әкімшісі",
+      "retention": "12 ай"
+    },
+    {
+      "event": "Рөл беру не қайтару",
+      "source": "Есептік жазба қызметі",
+      "reviewer": "Аудитор",
+      "retention": "24 ай"
+    },
+    {
+      "event": "Рұқсат берілген не тыйым салынған сұрау",
+      "source": "Қолжетімділік қозғалтқышы",
+      "reviewer": "Қауіпсіздік әкімшісі",
+      "retention": "12 ай"
+    },
+    {
+      "event": "Әкімшілік баптау өзгерісі",
+      "source": "Оқу порталы",
+      "reviewer": "Аудитор",
+      "retention": "24 ай"
+    },
+    {
+      "event": "Журнал сақтау саясатының өзгерісі",
+      "source": "Журнал қызметі",
+      "reviewer": "Аудитор",
+      "retention": "24 ай"
+    }
+  ],
+  "TEST_USERS": [
+    {
+      "id": "aigerim",
+      "name": "Айгерім",
+      "role": "operator",
+      "active": true,
+      "authenticated": true,
+      "mfaVerified": true,
+      "tests": [
+        {
+          "resource": "students",
+          "op": "create",
+          "expected": true,
+          "reason": "Оператор студент дерегін тіркейді."
+        },
+        {
+          "resource": "grades",
+          "op": "edit",
+          "expected": true,
+          "reason": "Оператор оқу жазбасын түзетеді."
+        },
+        {
+          "resource": "grades",
+          "op": "approve",
+          "expected": false,
+          "reason": "Бекіту бөлім басшысына берілген."
+        },
+        {
+          "resource": "logs",
+          "op": "read",
+          "expected": false,
+          "reason": "Операторға аудит журналы қажет емес."
+        }
+      ]
+    },
+    {
+      "id": "bolat",
+      "name": "Болат",
+      "role": "manager",
+      "active": true,
+      "authenticated": true,
+      "mfaVerified": true,
+      "tests": [
+        {
+          "resource": "grades",
+          "op": "approve",
+          "expected": true,
+          "reason": "Басшы оқу жазбасын бекітеді."
+        },
+        {
+          "resource": "finance",
+          "op": "read",
+          "expected": true,
+          "reason": "Басшы қаржы құжатын қарайды."
+        },
+        {
+          "resource": "finance",
+          "op": "create",
+          "expected": false,
+          "reason": "Бекітуші құжатты өзі құрмайды."
+        },
+        {
+          "resource": "portal",
+          "op": "admin",
+          "expected": false,
+          "reason": "Порталды жүйе әкімшісі басқарады."
+        }
+      ]
+    },
+    {
+      "id": "dana",
+      "name": "Дана",
+      "role": "auditor",
+      "active": true,
+      "authenticated": true,
+      "mfaVerified": true,
+      "tests": [
+        {
+          "resource": "logs",
+          "op": "read",
+          "expected": true,
+          "reason": "Аудитор оқиғаларды тәуелсіз қарайды."
+        },
+        {
+          "resource": "finance",
+          "op": "read",
+          "expected": true,
+          "reason": "Аудитор қаржы ізін тексереді."
+        },
+        {
+          "resource": "logs",
+          "op": "delete",
+          "expected": false,
+          "reason": "Аудитор журналды жоя алмайды."
+        },
+        {
+          "resource": "students",
+          "op": "edit",
+          "expected": false,
+          "reason": "Аудитор деректі өзгертпейді."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070a0c" />
+  <title>Зертханалық жұмыс №3 · Қауіптер мен ықтимал бұзушыны модельдеу</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="lab.css" />
+  <link rel="stylesheet" href="lab3.css" />
+  <script src="boot.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+      "animejs": "https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/modules/index.js",
+      "animejs/adapters/three": "https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/modules/adapters/three/index.js"
+    }
+  }
+  </script>
+</head>
+<body data-lab="3">
+  <header class="lab-nav">
+    <a class="brand" href="index.html">Мансур Данил</a>
+    <nav class="lab-pager" aria-label="Зертханалық жұмыстар">
+      <a href="lab1.html">1</a><a href="lab2.html">2</a><a class="on" href="lab3.html">3</a><a href="lab4.html">4</a><a href="lab5.html">5</a><a href="lab6.html">6</a>
+    </nav>
+    <span class="sub">Қауіптер моделі</span>
+  </header>
+  <div id="scene3d" aria-hidden="true"><canvas></canvas></div>
+  <main id="stage">
+    <section class="step" data-title="Қауіптер моделі"><div class="step-copy"><p class="kicker">Зертханалық жұмыс №3</p><h1>Қауіптер <em>моделі</em></h1><p class="lead">Студенттер дерекқоры үшін жүйе шекарасын, бұзушыларды және басым қауіп сценарийлерін анықтаймыз.</p><button class="btn" type="button" data-next>Модельді ашу <span>↓</span></button></div></section>
+    <section class="step" data-title="Жүйе шекарасы"><div class="step-copy"><p class="kicker">01 · Қорғалатын актив</p><h2>Жүйе <em>шекарасы</em></h2><p class="lead">A01 «Студенттер дерекқоры» — жоғары санатты актив. Оған A04 оқу порталы, A05 ДҚБЖ және A06 дерекқор сервері қызмет етеді.</p></div></section>
+    <section class="step" data-title="Деректер ағындары"><div class="step-copy"><p class="kicker">02 · Деректер ағыны</p><h2>Сегіз <em>деректер ағыны</em></h2><p class="lead">Пайдаланушы сұрауы браузерден порталға, қолданбаға және ДҚБЖ-ға өтеді. Қолданба мен ДҚБЖ оқиғалары аудит журналына түседі.</p></div></section>
+    <section class="step" data-title="Сенім шекаралары"><div class="step-copy"><p class="kicker">03 · Аймақтар</p><h2>Үш <em>сенім шекарасы</em></h2><div class="s-chips"><span class="s-chip">TB1 · Интернет | DMZ</span><span class="s-chip">TB2 · DMZ | ішкі желі</span><span class="s-chip">TB3 · қолданба | ДҚ</span></div></div></section>
+    <section class="step" data-title="Бұзушы профильдері"><div class="step-copy"><p class="kicker">04 · Қауіп көздері</p><h2>Үш <em>бұзушы профилі</em></h2><p class="lead">Сыртқы бұзушы ашық порталға, ішкі бұзушы өз тіркелгісіне, ал мердігер уақытша техникалық құқыққа сүйенеді.</p></div></section>
+    <section class="step" data-title="STRIDE"><div class="step-copy"><p class="kicker">05 · Жүйелі талдау</p><h2>Алты <em>STRIDE санаты</em></h2><p class="lead">Бүркемелеу, бұрмалау, әрекеттен бас тарту, ақпаратты жария ету, қызметті тоқтату және құқықты арттыру тексеріледі.</p></div></section>
+    <section class="step" data-title="12 қауіп анықталды"><div class="step-copy"><p class="kicker">06 · Қауіп тізілімі</p><h2><em>12 қауіп</em> анықталды</h2><p class="lead">Әр ағын мен сенім шекарасына кемінде бір сценарий байланыстырылды. Белгілер STRIDE санаты бойынша боялған.</p></div></section>
+    <section class="step" data-title="Қауіп тізбегі"><div class="step-copy"><p class="kicker">07 · T-01 мысалы</p><h2>Қауіптің <em>төрт буыны</em></h2><p class="lead">Сыртқы бұзушы → MFA жоқ → оқытушы атынан кіру → студент деректеріне заңсыз қолжетімділік.</p></div></section>
+    <section class="step" data-title="Тәуекел матрицасы"><div class="step-copy"><p class="kicker">08 · 1–3 шкаласы</p><h2>Ықтималдық × <em>әсер</em></h2><p class="lead">Әр қауіптің бағасы екі көрсеткіштің көбейтіндісі. Матрица ықтималдығы мен салдары жоғары сценарийлерді бөледі.</p></div></section>
+    <section class="step" data-title="Басым 5 сценарий"><div class="step-copy"><p class="kicker">09 · Басымдық</p><h2>Алғашқы <em>бес сценарий</em></h2><p class="lead">Тәуекел ұпайы бойынша бес қауіп таңдалды. Ұпай тең болса, әсері жоғары сценарий алдымен қаралады.</p></div></section>
+    <section class="step" data-title="Қорғау шаралары"><div class="step-copy"><p class="kicker">10 · Үш деңгей</p><h2>Алдын алу · <em>анықтау</em> · қалпына келтіру</h2><p class="lead">Басым бес қауіптің әрқайсысына осалдықты азайту, оқиғаны табу және активті қалпына келтіру шарасы берілді.</p></div></section>
+    <section class="step" data-title="Модельден шараларға"><div class="step-copy"><p class="kicker">11 · Нәтиже</p><h2>Модельден <em>шараларға</em></h2><p class="lead">Сызба, бұзушы профилі және тәуекел бағасы қорғаныс шешімін негіздейді. Толық тізілімді төменде зерттеңіз.</p><button class="btn" type="button" data-to-after>Тізілімге өту <span>↓</span></button></div></section>
+  </main>
+  <div class="stage-spacer"></div>
+  <div class="after">
+    <div class="note"><span>Оқу сценарийі</span><p>Тек оқу деректері мен сызбалар қолданылады. Нақты жүйелерді сканерлеуге, тіркелгілерді тексеруге немесе баптауларын өзгертуге болмайды.</p></div>
+    <section class="block"><p class="eyebrow">Қорғалатын актив және қызмет ететін жүйе</p><h2>Студенттер <em>дерекқоры</em></h2><p class="lead" id="asset-summary"></p><div class="system-list" id="system-list"></div></section>
+    <section class="block"><p class="eyebrow">Жүйе шекарасы және деректер ағындары</p><h2>Жүйе сызбасы <em>DFD</em></h2><p class="lead">Ағынды немесе сенім шекарасын таңдаңыз. Байланысты STRIDE қауіптері көрсетіледі.</p><div class="dfd-layout"><div class="panel"><svg id="dfd-svg" viewBox="0 0 1080 410" role="img" aria-label="Жүйенің деректер ағыны сызбасы"></svg><div class="dfd-controls" id="dfd-controls"></div></div><aside class="panel" id="dfd-detail" aria-live="polite"></aside></div><div class="table-wrap"><table><thead><tr><th>Ағын</th><th>Дереккөз → мақсат</th><th>Деректер</th><th>Хаттама/порт</th><th>Шекара</th></tr></thead><tbody id="flow-rows"></tbody></table></div><div class="boundary-list" id="boundary-list"></div></section>
+    <section class="block"><p class="eyebrow">Ықтимал қауіп көздері</p><h2>Бұзушы <em>профильдері</em></h2><div class="profile-grid" id="attacker-cards"></div></section>
+    <section class="block"><p class="eyebrow">STRIDE тәсілі · 12 сценарий</p><h2>Қауіптер <em>тізілімі</em></h2><p class="lead">Жолды таңдасаңыз, тәуекел бағасы мен төрт буынды тізбек ашылады.</p><div class="filter-row"><label>STRIDE санаты <select id="stride-filter"><option value="all">Барлығы</option><option value="S">S · Бүркемелеу</option><option value="T">T · Бұрмалау</option><option value="R">R · Әрекеттен бас тарту</option><option value="I">I · Ақпаратты жария ету</option><option value="D">D · Қызметті тоқтату</option><option value="E">E · Құқықты арттыру</option></select></label><label>Бұзушы <select id="attacker-filter"><option value="all">Барлығы</option><option value="external">Сыртқы</option><option value="internal">Ішкі</option><option value="contractor">Мердігер/серіктес</option></select></label></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Қауіп сценарийі</th><th>Бұзушы</th><th>Осалдық</th><th>Ықт./әсер</th><th>STRIDE</th><th>Қорғаныс шарасы</th></tr></thead><tbody id="threat-rows"></tbody></table></div><div class="panel threat-detail" id="threat-detail" aria-live="polite"></div></section>
+    <section class="block"><p class="eyebrow">Тәуекелді салыстыру</p><h2>Тәуекел <em>матрицасы</em></h2><p class="lead">Тік бағыт — ықтималдық, көлденең бағыт — әсер. Қауіп белгісін таңдап, негіздемесін қараңыз.</p><div class="risk-layout"><div class="risk-matrix" id="risk-matrix"></div><aside class="panel" id="risk-detail" aria-live="polite"></aside></div></section>
+    <section class="block"><p class="eyebrow">Басым бес сценарий</p><h2>Таңдау <em>негіздемесі</em></h2><p class="lead">Ұпай = ықтималдық × әсер. Ұпай тең болса, әсері жоғары қауіп басым.</p><div class="priority-list" id="priority-list"></div></section>
+    <section class="block"><p class="eyebrow">Бақылау сұрақтары</p><h2>Сұрақтар мен <em>жауаптар</em></h2><div class="qa-list" id="qa-list"></div><div class="conclusion"><p class="eyebrow">Қорытынды және ұсынымдар</p><p>Студенттер дерекқорының сегіз ағыны мен үш сенім шекарасы бойынша 12 қауіп анықталды. Басым тәуекелдер тіркелгіні иелену, сұрауды теріс пайдалану, артық ДҚ құқығы, аудит ізінің жоғалуы және мердігердің дерек көшіруі. MFA, ең аз құқық, параметрленген сұраулар, тәуелсіз журнал және тексерілген резервтік көшірме бірінші кезекте енгізілуі тиіс. Модель жүйе өзгерген сайын қайта қаралады.</p></div></section>
+    <a class="lab-link" href="reports.html#lab3"><div><small>Word есебі (.docx)</small><b>№3 есепті оқу немесе жүктеп алу</b></div><i>↗</i></a>
+    <a class="lab-link" href="lab4.html"><div><small>Келесі зертханалық жұмыс</small><b>№4 · Қолжетімділікті басқаруды жобалау</b></div><i>→</i></a>
+  </div>
+  <script type="module" src="labs/lab3.js"></script>
+  <script type="module" src="labs/lab3-ui.js"></script>
+</body>
+</html>

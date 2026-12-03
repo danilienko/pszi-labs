@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070a0c" />
+  <title>Зертханалық жұмыс №5 · Қорғалған желілік архитектура</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="lab.css" />
+  <link rel="stylesheet" href="lab5.css" />
+  <script src="boot.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+      "animejs": "https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/modules/index.js",
+      "animejs/adapters/three": "https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/modules/adapters/three/index.js"
+    }
+  }
+  </script>
+</head>
+<body data-lab="5">
+  <header class="lab-nav">
+    <a class="brand" href="index.html">Мансур Данил</a>
+    <nav class="lab-pager" aria-label="Зертханалық жұмыстар">
+      <a href="lab1.html">1</a><a href="lab2.html">2</a><a href="lab3.html">3</a><a href="lab4.html">4</a><a class="on" href="lab5.html">5</a><a href="lab6.html">6</a>
+    </nav>
+    <span class="sub">Қорғалған желі</span>
+  </header>
+
+  <div id="scene3d" aria-hidden="true"><canvas></canvas></div>
+  <main id="stage">
+    <section class="step" data-title="Қорғалған желі"><div class="step-copy">
+      <p class="kicker">Зертханалық жұмыс №5 · Оқу ұйымы</p><h1>Қорғалған <em>желі</em></h1>
+      <p class="lead">Алты қауіпсіздік аймағы, нақты трафик ережелері және шабуылға төзімді басқару жолы.</p>
+      <button class="btn" type="button" data-next>Желіні қарау <span>↓</span></button>
+    </div></section>
+    <section class="step" data-title="Бастапқы желі"><div class="step-copy">
+      <p class="kicker">01 · Бастапқы инфрақұрылым</p><h2>Бәрі <em>бір жазық желіде</em></h2>
+      <p class="lead">30 жұмыс станциясы, веб, қолданба, дерекқор және файл серверлері бір коммутаторға жалғанған. Әкімші орны да осы желіде.</p>
+    </div></section>
+    <section class="step" data-title="Көлденең жылжу қаупі"><div class="step-copy">
+      <p class="kicker">02 · Бастапқы тәуекел</p><h2>Бір жұққан құрылғы <em>басқаларына жетеді</em></h2>
+      <p class="lead">Бөлек шекара болмағандықтан, зиянды бағдарлама жұмыс станцияларынан серверлерге қарай қозғала алады.</p>
+    </div></section>
+    <section class="step" data-title="Қауіпсіздік аймақтары"><div class="step-copy">
+      <p class="kicker">03 · Алты аймақ</p><h2>Сенім деңгейін <em>бөлеміз</em></h2>
+      <p class="lead">Интернет, DMZ, пайдаланушылар, серверлер, басқару және резервтік көшіру аймақтары жеке шекара алады.</p>
+      <div class="s-chips"><span class="s-chip">Интернет 0</span><span class="s-chip">DMZ 1</span><span class="s-chip">Басқару 4</span></div>
+    </div></section>
+    <section class="step" data-title="Қорғаныс құрылғылары"><div class="step-copy">
+      <p class="kicker">04 · Шекарадағы бақылау</p><h2>Құрылғылар <em>ағынды тексереді</em></h2>
+      <p class="lead">Маршрутизатор, L3-коммутатор, межелік экран, WAF, VPN, IDS/IPS және журнал сервері өз аймақтарында жұмыс істейді.</p>
+    </div></section>
+    <section class="step" data-title="Әдепкі бойынша тыйым"><div class="step-copy">
+      <p class="kicker">05 · Аймақаралық саясат</p><h2>Тек қажет ағынға <em>рұқсат</em></h2>
+      <p class="lead">HTTPS/443 порталға өтеді. DMZ веб-серверінен дерекқорға тікелей сұрау бұғатталады. Қалғаны әдепкіде тоқтайды.</p>
+    </div></section>
+    <section class="step" data-title="Әкімшілік қолжетімділік"><div class="step-copy">
+      <p class="kicker">06 · Басқару жолы</p><h2>Әкімшіге <em>жеке сегмент</em></h2>
+      <p class="lead">Қашықтағы әкімші VPN мен MFA тексеруінен кейін ғана басқару аралық торабы арқылы серверге өтеді. Сессия журналданады.</p>
+    </div></section>
+    <section class="step" data-title="Қызметкер және мердігер"><div class="step-copy">
+      <p class="kicker">07 · Екі бөлек сценарий</p><h2>Құқық <em>міндетке сай</em></h2>
+      <p class="lead">Қызметкер VPN арқылы порталға кіреді. Мердігер уақытша құқықпен тек басқару аралық торабына жетеді.</p>
+    </div></section>
+    <section class="step" data-title="Арна, журнал, уақыт"><div class="step-copy">
+      <p class="kicker">08 · Бақылау және тұрақтылық</p><h2>Резервтік арна, <em>ортақ уақыт</em></h2>
+      <p class="lead">Негізгі байланыс үзілсе, резервтік арна іске қосылады. WAF, VPN, межелік экран және серверлер журналды орталыққа жібереді.</p>
+    </div></section>
+    <section class="step" data-title="Веб-серверді бұзу"><div class="step-copy">
+      <p class="kicker">09 · Шабуыл сценарийі</p><h2>DMZ бұзылса да, <em>ДҚ оқшау</em></h2>
+      <p class="lead">Веб-серверден дерекқорға тікелей жол №5 ережемен жабылған. WAF пен IDS/IPS белгі қалдырады.</p>
+    </div></section>
+    <section class="step" data-title="Екі қосымша шабуыл"><div class="step-copy">
+      <p class="kicker">10 · Екі шекара</p><h2>Зиянды БҚ мен <em>ұрланған тіркелгі</em></h2>
+      <p class="lead">Жұмыс станциясы ДҚ-ға тікелей өтпейді. Ұрланған әкімші құпиясөзі VPN мен MFA тексеруінен өте алмайды.</p>
+    </div></section>
+    <section class="step" data-title="Желіден саясатқа"><div class="step-copy">
+      <p class="kicker">11 · Жобаның нәтижесі</p><h2>Әр шекарада <em>анық ереже</em></h2>
+      <p class="lead">Алты аймақ пен журналданатын ережелер қозғалысты шектейді. Төменде сызбаны және трафик шешімін тексеріңіз.</p>
+      <button class="btn" type="button" data-to-after>Ережелерді тексеру <span>→</span></button>
+    </div></section>
+  </main>
+  <div class="stage-spacer"></div>
+  <div class="after">
+    <div class="note"><span>Оқу сценарийі</span><p>Оқу сценарийі: нақты желілерді сканерлеуге болмайды. Жұмыс тек берілген сызба мен оқу деректері бойынша орындалады.</p></div>
+    <section class="block"><p class="eyebrow">Инфрақұрылым</p><h2>Желі сызбасы <em>бұрын / кейін</em></h2>
+      <p class="lead" id="diagram-description">Бастапқы желіде барлық құрылғы бір ішкі сегментте.</p>
+      <div class="diagram-switch"><button type="button" id="show-before" aria-pressed="true">Бастапқы желі</button><button type="button" id="show-after" aria-pressed="false">Сегменттелген желі</button></div>
+      <div class="panel diagram-panel" id="network-diagram" role="img" aria-label="Бастапқы желі сызбасы"></div>
+    </section>
+    <section class="block"><p class="eyebrow">Нақты ереже бойынша шешім</p><h2>Трафик ережесін <em>тексеру</em></h2>
+      <p class="lead">Дереккөзді, мақсатты және қызметті таңдаңыз. Бірінші сәйкес ереже қолданылады.</p>
+      <div class="console"><div class="console-pane">
+        <label for="test-source">Дереккөз</label><select id="test-source"></select>
+        <label for="test-destination">Мақсат</label><select id="test-destination"></select>
+        <label for="test-service">Қызмет</label><select id="test-service"></select>
+        <button class="go-btn" id="test-rule" type="button">Трафикті тексеру →</button>
+      </div><div class="console-pane alt">
+        <p class="panel-label">Шешім жолы</p><div class="policy-pipeline"><span id="pipe-zone">Аймақ</span><span>→</span><span id="pipe-rule">Ереже</span><span>→</span><span id="pipe-log">Журнал</span></div>
+        <div class="result" id="test-result" role="status" aria-live="polite"><span>◎</span><p>Трафик параметрлерін таңдаңыз.</p></div>
+      </div></div>
+    </section>
+    <section class="block"><p class="eyebrow">Сенім шекаралары</p><h2>Қауіпсіздік <em>аймақтары</em></h2>
+      <div class="table-wrap"><table><thead><tr><th>Аймақ</th><th>Сенім деңгейі</th><th>Құрам</th><th>Бақылау</th></tr></thead><tbody id="zones-body"></tbody></table></div>
+    </section>
+    <section class="block"><p class="eyebrow">Бірінші сәйкес ереже</p><h2>Аймақаралық трафик <em>матрицасы</em></h2>
+      <div class="rule-filters" role="group" aria-label="Әрекет бойынша сүзгі"><button type="button" data-action="all" aria-pressed="true">Барлығы</button><button type="button" data-action="allow" aria-pressed="false">Рұқсат</button><button type="button" data-action="deny" aria-pressed="false">Тыйым</button></div>
+      <div class="table-wrap"><table><thead><tr><th>№</th><th>Дереккөз</th><th>Мақсат</th><th>Қызмет</th><th>Әрекет</th><th>Журнал</th><th>Негіздеме</th></tr></thead><tbody id="rules-body"></tbody></table></div>
+      <p class="table-note">Ережелер жоғарыдан төмен қарай қолданылады. Соңғы ереже барлық қалған ағынды бұғаттайды. Әр ереженің иесі деректер үлгісінде көрсетілген.</p>
+    </section>
+    <section class="block"><p class="eyebrow">Ең аз құқық</p><h2>Әкімшілік және қашықтағы <em>қолжетімділік</em></h2><div class="path-cards" id="access-paths"></div></section>
+    <section class="block"><p class="eyebrow">Қорғаныс талдауы</p><h2>Үш шабуыл <em>сценарийі</em></h2>
+      <div class="table-wrap"><table><thead><tr><th>Шабуыл</th><th>Жол</th><th>Тоқтататын шекара</th><th>Қалған тәуекел</th><th>Анықтау</th></tr></thead><tbody id="attacks-body"></tbody></table></div>
+      <p class="table-note">Веб-сервер бұзылғанда қолданбаға рұқсат етілген арна қосымша тексеруді қажет етеді. Пайдаланушы құрылғысындағы зиянды бағдарлама файл қызметін пайдалана алады. Сондықтан журналдар мен құрылғы қорғанысы тұрақты бақыланады.</p>
+    </section>
+    <section class="block"><p class="eyebrow">Бақылау</p><h2>Бақылау <em>сұрақтары</em></h2><div class="qa-list" id="lab5-qa">
+      <article><span>01</span><div><h3>Желілік сегменттеу қандай тәуекелдерді азайтады?</h3><p>Сегменттеу бұзушының бір құрылғыдан екіншісіне көлденең жылжуын шектейді. Ол жоғары сенімді серверлерге тікелей кіру жолын қысқартады. Әр аймақ шекарасында ағын тексеріліп, күмәнді әрекет журналға түседі.</p></div></article>
+      <article><span>02</span><div><h3>DMZ аймағының мақсаты қандай?</h3><p>DMZ сырттан қолжетімді веб-қызметті ішкі серверлерден бөледі. Интернет сұрауы алдымен WAF пен межелік экраннан өтеді. Веб-сервер бұзылса, дерекқорға тікелей қосылымға рұқсат берілмейді.</p></div></article>
+      <article><span>03</span><div><h3>«Әдепкі бойынша тыйым салу» қағидаты қалай іске асырылады?</h3><p>Межелік экран тек иесі мен негіздемесі көрсетілген ағындарға нақты рұқсат береді. Ереже дереккөзді, мақсатты, хаттаманы, портты және журналдау талабын қамтиды. Тізімнің соңындағы жалпы тыйым қалған сұрауларды бұғаттайды.</p></div></article>
+      <article><span>04</span><div><h3>IDS пен IPS функцияларының айырмашылығы қандай?</h3><p>IDS күмәнді трафикті анықтап, оқиға туралы хабарлайды. IPS трафик жолында орналасып, анықталған шабуылды автоматты түрде тоқтата алады. Екеуінің ескертулері журнал жинау серверіне жіберіледі.</p></div></article>
+      <article><span>05</span><div><h3>Әкімшілік басқару трафигін неге бөлек сегментке шығару керек?</h3><p>Басқару трафигі жоғары құқық беретін командаларды тасиды. Оны пайдаланушы желісінен бөлу жұққан жұмыс станциясынан серверді басқару әрекетін шектейді. VPN, MFA және аралық торап арқылы әр әкімшілік сессия тексеріліп, тіркеледі.</p></div></article>
+      <article><span>06</span><div><h3>Нөлдік сенім архитектурасында желілік орналасу неге жеткіліксіз?</h3><p>Ішкі желіге қосылу тұлғаның сенімді екенін дәлелдемейді. Әр сұрауда пайдаланушы, құрылғы күйі және қолжетімділік мақсаты қайта бағаланады. Құқық ең аз қажетті көлемде және шектеулі мерзімге беріледі.</p></div></article>
+      <article><span>07</span><div><h3>Межелік экран ережелерін қайта қарау және жою процесі қалай ұйымдастырылады?</h3><p>Әр ережеге иесі, мақсаты және қайта қарау мерзімі бекітіледі. Иесі журналдағы қолданылуын және қызметтің әлі қажет екенін кезең сайын тексереді. Ескірген ереже өзгеріс рәсімімен өшіріліп, нәтиже сынақтан және аудиттен өткізіледі.</p></div></article>
+    </div><div class="conclusion"><p class="eyebrow">Қорытынды және ұсынымдар</p><p>Оқу ұйымының желісі алты сенім аймағына бөлінді. Аймақаралық трафик 23 ережемен, соның ішінде жалпы тыйыммен, басқарылады. Әкімшілік кіру VPN, MFA және жеке сегмент арқылы жүргізіледі. Ережелердің қолданылуын тоқсан сайын қарап, резервтік арнаны және қалпына келтіруді тұрақты сынау ұсынылады.</p></div></section>
+    <a class="lab-link" href="reports.html#lab5"><div><small>Word есебі (.docx)</small><b>№5 есепті оқу немесе жүктеп алу</b></div><i>↗</i></a>
+    <a class="lab-link" href="lab6.html"><div><small>Келесі зертханалық жұмыс</small><b>№6 · АКТ үздіксіздігі және қалпына келтіру</b></div><i>→</i></a>
+  </div>
+  <script type="module" src="labs/lab5.js"></script>
+  <script type="module" src="labs/lab5-ui.js"></script>
+</body>
+</html>

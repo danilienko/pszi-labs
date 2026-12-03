@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070a0c" />
+  <title>Зертханалық жұмыс №2 · Ақпараттық активтерді түгендеу</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="lab.css" />
+  <link rel="stylesheet" href="lab2.css" />
+  <script src="boot.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+      "animejs": "https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/modules/index.js",
+      "animejs/adapters/three": "https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/modules/adapters/three/index.js"
+    }
+  }
+  </script>
+</head>
+<body data-lab="2">
+  <header class="lab-nav">
+    <a class="brand" href="index.html">Мансур Данил</a>
+    <nav class="lab-pager" aria-label="Зертханалық жұмыстар">
+      <a href="lab1.html">1</a><a class="on" href="lab2.html">2</a><a href="lab3.html">3</a><a href="lab4.html">4</a><a href="lab5.html">5</a><a href="lab6.html">6</a>
+    </nav>
+    <span class="sub">Активтерді түгендеу</span>
+  </header>
+  <div id="scene3d" aria-hidden="true"><canvas></canvas></div>
+  <main id="stage">
+    <section class="step" data-title="Активтерді түгендеу"><div class="step-copy"><p class="kicker">Зертханалық жұмыс №2</p><h1>Активтерді түгендеу және <em>жіктеу</em></h1><p class="lead">Оқу ұйымының маңызды деректерін, жүйелерін және қызметтерін анықтап, қорғау басымдығын белгілеңіз.</p><button class="btn" type="button" data-next>Зерттеуді бастау <span>↓</span></button></div></section>
+    <section class="step" data-title="Зерттеу нысаны"><div class="step-copy"><p class="kicker">01 · Ұйым</p><h2>Бір ұйым — <em>ортақ жүйе</em></h2><p class="lead">Оқу ұйымының порталы мен дерекқорын студенттер, оқытушылар және әкімшілік қызметкерлер пайдаланады.</p></div></section>
+    <section class="step" data-title="12 актив, 6 түр"><div class="step-copy"><p class="kicker">02 · Түгендеу</p><h2>12 актив, <em>6 түр</em></h2><div class="s-chips"><span class="s-chip">Деректер</span><span class="s-chip">Бағдарламалық</span><span class="s-chip">Аппараттық</span><span class="s-chip">Желілік</span><span class="s-chip">Адами</span><span class="s-chip">Қызметтік</span></div></div></section>
+    <section class="step" data-title="Иелері мен орналасуы"><div class="step-copy"><p class="kicker">03 · Жауапкершілік</p><h2>Әр активтің <em>жауаптысы бар</em></h2><p class="lead">Тізілім иесін, пайдаланушысын, орналасуын және тәуелділіктерін нақты көрсетеді.</p></div></section>
+    <section class="step" data-title="CIA бағалауы"><div class="step-copy"><p class="kicker">04 · Маңыздылық</p><h2>Үш қасиетке <em>баға беріңіз</em></h2><p class="lead">C — құпиялылық, I — тұтастық, A — қолжетімділік. Әр баға 1-ден 3-ке дейін қойылады.</p></div></section>
+    <section class="step" data-title="Жиынтық санат"><div class="step-copy"><p class="kicker">05 · Санат</p><h2>Үш баға <em>бір санатқа</em> айналады</h2><p class="lead">C + I + A: 3–4 — төмен, 5–7 — орташа, 8–9 — жоғары. <span id="category-step-count">Санат саны есептелуде.</span></p></div></section>
+    <section class="step" data-title="Тәуелділік"><div class="step-copy"><p class="kicker">06 · Байланыс</p><h2>Активтер <em>бір-біріне тәуелді</em></h2><p class="lead">Портал дерекқорға, серверге және желіге сүйенеді. Сызба бұл байланысты бірден көрсетеді.</p></div></section>
+    <section class="step" data-title="Бір түйіннің істен шығуы"><div class="step-copy"><p class="kicker">07 · Үзілу салдары</p><h2>Бір ақау <em>бірнеше жүйеге</em> әсер етеді</h2><p class="lead">Дерекқор сервері істен шықса, оған тәуелді дерекқор, ДҚБЖ және оқу порталының жұмысы бұзылады.</p></div></section>
+    <section class="step" data-title="Қорғау талаптары"><div class="step-copy"><p class="kicker">08 · Шаралар</p><h2>Жоғары санатқа <em>нақты қорғаныс</em></h2><p class="lead">Студенттер дерекқоры үшін рөлдік қолжетімділік, шифрлау және резервтік көшіру қажет.</p><div class="s-chips"><span class="s-chip">RBAC</span><span class="s-chip">Шифрлау</span><span class="s-chip">Резервтік көшіру</span></div></div></section>
+    <section class="step" data-title="Түгендеуден қорғауға"><div class="step-copy"><p class="kicker">09 · Нәтиже</p><h2>Түгендеуден <em>қорғауға</em></h2><p class="lead">Тізілім активтердің маңызын, байланысын және әрқайсысына қажетті шараларды бір жүйеге жинайды.</p><button class="btn" type="button" data-to-after>Активтер тізіліміне өту <span>↓</span></button></div></section>
+  </main>
+  <div class="stage-spacer"></div>
+  <div class="after">
+    <section class="block" aria-labelledby="calc-title"><p class="eyebrow">Бағалау құралы</p><h2 id="calc-title">CIA <em>калькуляторы</em></h2><p class="lead">Үш бағаны таңдаңыз. Жиынтық пен санат автоматты түрде есептеледі.</p><div class="panel cia-calc"><label>Құпиялылық C<select id="cia-c"><option value="1">1 · Төмен</option><option value="2">2 · Орташа</option><option value="3" selected>3 · Жоғары</option></select></label><label>Тұтастық I<select id="cia-i"><option value="1">1 · Төмен</option><option value="2">2 · Орташа</option><option value="3" selected>3 · Жоғары</option></select></label><label>Қолжетімділік A<select id="cia-a"><option value="1">1 · Төмен</option><option value="2" selected>2 · Орташа</option><option value="3">3 · Жоғары</option></select></label><output id="cia-result" aria-live="polite"></output></div></section>
+    <section class="block" aria-labelledby="registry-title"><p class="eyebrow">Оқу ұйымы</p><h2 id="registry-title">Активтер <em>тізілімі</em></h2><p class="lead">Жолды меңзермен көрсетіңіз немесе пернетақтамен таңдаңыз: сахнада сол актив ерекшеленеді.</p><div class="filter-line"><div id="type-filters" class="filter-group" aria-label="Түр бойынша сүзгі"></div><div id="category-filters" class="filter-group" aria-label="Санат бойынша сүзгі"></div></div><p id="registry-count" class="registry-count" aria-live="polite"></p><div class="table-wrap"><table><thead><tr><th scope="col">Актив және иесі</th><th scope="col">Түрі және орналасуы</th><th scope="col">Пайдаланушы</th><th scope="col">C / I / A</th><th scope="col">Тәуелділіктер</th><th scope="col">Санат</th><th scope="col">Қорғау талаптары</th></tr></thead><tbody id="asset-rows"></tbody></table></div></section>
+    <section class="block"><p class="eyebrow">Бағалау ережесі</p><h2>Жіктеу шкаласының <em>негіздемесі</em></h2><div class="panel prose"><p>Үш деңгейлі шкала ұйымның әр активін бір тәсілмен бағалауға мүмкіндік береді. 1 — зиян шектеулі, 2 — жұмысқа елеулі әсер етеді, 3 — оқу не басқару қызметін қатты бұзады. Құпиялылықта зиян деректің ашылуынан, тұтастықта қате өзгерістен, қолжетімділікте қызметтің тоқтауынан туады.</p><p>Үш бағаның ең төмен жиынтығы 3, ең жоғарысы 9. 3–4 ұпай төмен, 5–7 орташа, 8–9 жоғары санатқа жатады. Шектер үш қасиет те жоғары болған активтерді бірінші кезекте қорғауға көмектеседі; әр баға актив иесімен және қызметке ықпалымен негізделеді.</p></div></section>
+    <section class="block" aria-labelledby="deps-title"><p class="eyebrow">Байланыс картасы</p><h2 id="deps-title">Тәуелділік <em>сызбасы</em></h2><p class="lead">Түйінді таңдаңыз: ол сүйенетін және оған сүйенетін активтер белгіленеді.</p><div class="panel dependency-panel"><div id="dependency-diagram" class="diagram" role="group" aria-label="Активтер тәуелділігінің интерактив сызбасы"></div><p id="dependency-detail" aria-live="polite"></p></div><p class="diagram-note">Тәуелділікті елемеу бір сервердің ақауы бірнеше жүйені тоқтататынын жасырады.</p></section>
+    <section class="block"><p class="eyebrow">Жоғары санат</p><h2>Қорғау <em>талаптары</em></h2><p class="lead">Әр жоғары санатты активке кемінде үш нақты шара белгіленген.</p><div id="requirements" class="requirements"></div></section>
+    <section class="block"><p class="eyebrow">Бақылау</p><h2>Бақылау <em>сұрақтары</em></h2><div class="qa-list">
+      <article><span>01</span><div><h3>Ақпараттық актив пен ақпараттық ресурс ұғымдарының айырмашылығы қандай?</h3><p>Ақпараттық ресурс — сақталатын не өңделетін дерек пен оны ұсынатын құрал. Ақпараттық актив — ұйым үшін құны бар және иесі, қызметтегі рөлі мен қорғау талабы анықталған нысан. Ресурс актив бола алады, бірақ активке адам құзыреті мен қызмет те кіреді.</p></div></article>
+      <article><span>02</span><div><h3>Актив иесі қандай шешімдерге жауап береді?</h3><p>Иесі активтің жіктелуін, рұқсат етілетін пайдаланушыларды және қорғау деңгейін бекітеді. Ол деректің дәлдігі мен сақтау мерзіміне қойылатын талапты анықтайды. Өзгеріс не оқиға кезінде тәуекелді қайта қарап, жауапты орындаушылармен шараларды келіседі.</p></div></article>
+      <article><span>03</span><div><h3>Неліктен активтің құны тек сатып алу бағасымен өлшенбейді?</h3><p>Сатып алу бағасы тек жабдық не лицензия шығынын көрсетеді. Активтің жоғалуы оқу процесін тоқтатуы, дербес деректерді ашуы немесе ұйым беделіне нұқсан келтіруі мүмкін. Сондықтан құн қызметке әсері, қалпына келтіру шығыны және құқықтық салдар арқылы да бағаланады.</p></div></article>
+      <article><span>04</span><div><h3>Құпиялылық, тұтастық және қолжетімділік бағалары қалай негізделеді?</h3><p>Әр қасиет бойынша бұзылу салдары 1–3 шкаласымен бағаланады. Құпиялылық үшін ақпараттың ашылуы, тұтастық үшін қате жазба, қолжетімділік үшін үзіліс салдары қаралады. Бағаны актив иесі нақты пайдаланушылармен, заңдық талаптармен және оқу процесіне әсерімен растайды.</p></div></article>
+      <article><span>05</span><div><h3>Активтердің тәуелділігін елемеу қандай жобалау қатесіне әкелуі мүмкін?</h3><p>Тәуелділікті елемеу ортақ істен шығу нүктесін байқатпайды. Мысалы, дерекқор сервері тоқтаса, оған сүйенетін ДҚБЖ, студенттер дерекқоры және портал да зардап шегеді. Мұндай қате резервтеу мен қалпына келтіру басымдығын дұрыс таңдауға кедергі жасайды.</p></div></article>
+      <article><span>06</span><div><h3>Активтер тізілімі қаншалықты жиі жаңартылуы тиіс?</h3><p>Тізілім жаңа жүйе енгізілгенде, иесі ауысқанда немесе тәуелділік өзгергенде дереу жаңартылады. Бұдан бөлек, ұйым оны жоспарлы түрде кемінде тоқсан сайын қарап шығуы орынды. Қауіпсіздік оқиғасынан кейін де бағалар мен қорғау талаптары қайта тексеріледі.</p></div></article>
+    </div><div class="conclusion"><p class="eyebrow">Қорытынды және ұсынымдар</p><p>Оқу ұйымының 12 активі алты түрге бөлініп, иелері, пайдаланушылары, орналасуы және тәуелділіктері тіркелді. Жоғары санатты 11 активтің қорғанысын бірінші кезекте тексеру қажет. Дерекқор сервері мен желі үшін резервтеу және қалпына келтіру сынағын жүргізіп, тізілімді әр өзгерістен кейін жаңартып отыру ұсынылады.</p></div></section>
+    <a class="lab-link" href="reports.html#lab2"><div><small>Word есебі (.docx)</small><b>№2 есепті оқу немесе жүктеп алу</b></div><i>↗</i></a>
+    <a class="lab-link" href="lab3.html"><div><small>Келесі зертханалық жұмыс</small><b>№3 · Қауіптер мен ықтимал бұзушыны модельдеу</b></div><i>→</i></a>
+  </div>
+  <script type="module" src="labs/lab2.js"></script>
+  <script type="module" src="labs/lab2-ui.js"></script>
+</body>
+</html>

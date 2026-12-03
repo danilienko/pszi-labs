@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070a0c" />
+  <title>Зертханалық жұмыс №1 · ISO/IEC 27000</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="lab.css" />
+  <script src="boot.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+      "animejs": "https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/modules/index.js",
+      "animejs/adapters/three": "https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/modules/adapters/three/index.js"
+    }
+  }
+  </script>
+</head>
+<body data-lab="1">
+  <header class="lab-nav">
+    <a class="brand" href="index.html">Мансур Данил</a>
+    <nav class="lab-pager" aria-label="Зертханалық жұмыстар">
+      <a class="on" href="lab1.html">1</a><a href="lab2.html">2</a><a href="lab3.html">3</a><a href="lab4.html">4</a><a href="lab5.html">5</a><a href="lab6.html">6</a>
+    </nav>
+    <span class="sub">ISO/IEC 27000</span>
+  </header>
+
+  <div id="scene3d" aria-hidden="true"><canvas></canvas></div>
+
+  <main id="stage">
+    <!-- 0 · мұқаба -->
+    <section class="step" data-title="Қауіпсіздік архитектурасы">
+      <div class="step-copy">
+        <p class="kicker">Зертханалық жұмыс №1 · ISO/IEC 27000</p>
+        <h1>Қауіпсіздік <em>архитектурасы</em></h1>
+        <p class="lead">Үш халықаралық стандарт арқылы ақпаратты, бұлттық ортаны және ұйым ресурстарын қорғау логикасын зерттеңіз.</p>
+        <button class="btn" type="button" data-next>Зерттеуді бастау <span>↓</span></button>
+      </div>
+    </section>
+
+    <!-- 1-3 · ISO/IEC 27013 -->
+    <section class="step" data-title="27013 · Жүйелерді біріктіру">
+      <div class="step-copy">
+        <p class="kicker">01 · ГОСТ Р ИСО/МЭК 27013-2014 · Жүйелерді біріктіру</p>
+        <h2>Қауіпсіздік пен <em>ІТ-қызмет — бір жүйе</em></h2>
+        <p class="lead">27013 стандарты ISO/IEC 27001 және ISO/IEC 20000-1 талаптарын үйлестіріп қолдануға арналған нұсқаулық.</p>
+      </div>
+    </section>
+    <section class="step" data-title="27013 · Екі бағыт">
+      <div class="step-copy">
+        <p class="kicker">01 · 27013 · Мақсаты мен бағыттары</p>
+        <h2>Қосарланған <em>жұмысты азайту</em></h2>
+        <div class="s-grid">
+          <article class="s-card"><span class="tag">Мақсаты</span><h3>Ортақ процестерді біріктіру</h3><p>Екі менеджмент жүйесіндегі ұқсас процестерді біріктіру: құжаттама, аудит, оқыту, тәуекел және үздіксіз жақсарту.</p></article>
+          <article class="s-card"><span class="tag">Екі бағыт</span><h3>Нені басқарады?</h3><p><b>ISO 27001</b> ақпараттың құпиялылығын, тұтастығын және қолжетімділігін қорғайды. <b>ISO 20000-1</b> ІТ-қызметтердің сапасы мен үздіксіздігін қамтамасыз етеді.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="step" data-title="27013 · Біртұтас цикл">
+      <div class="step-copy">
+        <p class="kicker">01 · 27013 · Нәтиже</p>
+        <h2>Біртұтас <em>басқару циклі</em></h2>
+        <p class="lead">PDCA тәсілімен ұйым жоспарлайды, орындайды, тексереді және жақсартады. Қызмет сапасы мен қауіпсіздік оқшау емес, ортақ мақсатқа жұмыс істейді.</p>
+        <blockquote class="s-quote">«Клиент деректерін қорғау мен интернет-дүкен серверінің үздіксіз жұмысын бірдей басқару кеңістігінде бақылауға болады.»</blockquote>
+      </div>
+    </section>
+
+    <!-- 4-8 · ISO/IEC TR 27016 -->
+    <section class="step" data-title="27016 · Қауіпсіздік экономикасы">
+      <div class="step-copy">
+        <p class="kicker">02 · ISO/IEC TR 27016:2014 · Қауіпсіздік экономикасы</p>
+        <h2>Қорғаныс — <em>тиімді инвестиция</em></h2>
+        <p class="lead">27016 қауіпсіздікке жұмсалған қаражаттың құнын бизнес тілімен түсіндіруге көмектеседі.</p>
+      </div>
+    </section>
+    <section class="step" data-title="27016 · Активті бағалау">
+      <div class="step-copy">
+        <p class="kicker">02 · 27016 · Қадам 01</p>
+        <h2>Активті <em>бағалау</em></h2>
+        <p class="lead">Клиент деректері, қаржы ақпараты, жүйелер мен зияткерлік меншіктің ұйым үшін құнын анықтау.</p>
+      </div>
+    </section>
+    <section class="step" data-title="27016 · Тәуекелді есептеу">
+      <div class="step-copy">
+        <p class="kicker">02 · 27016 · Қадам 02</p>
+        <h2>Тәуекелді <em>есептеу</em></h2>
+        <p class="lead">Қауіптің ықтималдығы мен жүзеге асқан кездегі қаржылық, операциялық және беделдік залалды салыстыру.</p>
+      </div>
+    </section>
+    <section class="step" data-title="27016 · Шараны таңдау">
+      <div class="step-copy">
+        <p class="kicker">02 · 27016 · Қадам 03</p>
+        <h2>Шараны <em>таңдау</em></h2>
+        <p class="lead">MFA, шифрлау және резервтік көшірудің құнын ықтимал шығынды азайту әсерімен салыстыру.</p>
+      </div>
+    </section>
+    <section class="step" data-title="27016 · Нәтижені өлшеу">
+      <div class="step-copy">
+        <p class="kicker">02 · 27016 · Қадам 04</p>
+        <h2>Нәтижені <em>өлшеу</em></h2>
+        <p class="lead">Болдырылмаған шығынды, тоқтап қалу уақытының қысқаруын және тәуекел деңгейін бақылау.</p>
+        <p class="s-insight">Тиімді қорғаныс ең қымбат шешім емес. Ол ұйым тәуекелін қолайлы деңгейге дейін төмендетіп, бизнес мақсатына қызмет ететін шешім.</p>
+      </div>
+    </section>
+
+    <!-- 9-11 · ISO/IEC 27017 -->
+    <section class="step" data-title="27017 · Бұлттық қауіпсіздік">
+      <div class="step-copy">
+        <p class="kicker">03 · ГОСТ Р ИСО/МЭК 27017-2021 · Бұлттық қауіпсіздік</p>
+        <h2>Бұлтта қорғау — <em>ортақ жауапкершілік</em></h2>
+        <p class="lead">27017 стандарты ISO/IEC 27002 бақылау шараларын бұлттық қызметтерге бейімдейді.</p>
+      </div>
+    </section>
+    <section class="step" data-title="27017 · Ортақ жауапкершілік">
+      <div class="step-copy">
+        <p class="kicker">03 · 27017 · Жауапкершілік шекарасы</p>
+        <h2>Әр тарап <em>өз қабатына</em> жауап береді</h2>
+        <div class="s-grid">
+          <article class="s-card"><span class="tag">Провайдер</span><h3>Инфрақұрылымды қорғайды</h3><p>Деректер орталығы, физикалық қауіпсіздік, сервер, желі және базалық платформа үшін жауап береді.</p></article>
+          <article class="s-card"><span class="tag">Тұтынушы</span><h3>Деректер мен құқықтарды басқарады</h3><p>Қолданушылар, қолжетімділік рөлдері, дерек жіктелуі, параметрлер және құпиясөздер үшін жауап береді.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="step" data-title="27017 · Бақылау шаралары">
+      <div class="step-copy">
+        <p class="kicker">03 · 27017 · Тұтынушы шаралары</p>
+        <h2>Бақылау шаралары <em>тұтынушы жағында</em></h2>
+        <div class="s-chips"><span class="s-chip">Рөлдік құқықтар</span><span class="s-chip">MFA</span><span class="s-chip">Шифрлау</span><span class="s-chip">Аудит журналы</span><span class="s-chip">Резервтік көшірме</span></div>
+        <button class="btn" type="button" data-to-after>Қолжетімділікті басқаруға өту <span>→</span></button>
+      </div>
+    </section>
+  </main>
+
+  <div class="stage-spacer"></div>
+
+  <div class="after">
+    <section class="block" style="margin-top:0">
+      <p class="eyebrow">Интерактивті үлгі · ISO/IEC 27017</p>
+      <h2>Қолжетімділік сұрауы <em>қалай шешіледі?</em></h2>
+      <p class="lead">Қолданушыны, ресурсты және әрекетті таңдаңыз. Жүйе ISO/IEC 27017 қағидалары бойынша сұрауды өңдейді.</p>
+      <div class="console" style="margin-top:36px">
+        <section class="console-pane">
+          <p class="console-label">1. Қолданушы рөлін таңдаңыз</p>
+          <div class="pick-row" data-group="role">
+            <button class="pick on" data-value="employee" type="button"><b>Қызметкер</b><span>Ішкі жоба тобы</span></button>
+            <button class="pick" data-value="guest" type="button"><b>Қонақ</b><span>Сыртқы мердігер</span></button>
+            <button class="pick" data-value="admin" type="button"><b>Әкімші</b><span>Жүйе иесі</span></button>
+          </div>
+          <p class="console-label">2. Ресурсты таңдаңыз</p>
+          <div class="pick-row" data-group="resource">
+            <button class="pick on" data-value="project" type="button"><b>Жоба жоспары</b><span>Ішкі қолданыс</span></button>
+            <button class="pick" data-value="finance" type="button"><b>Қаржы есебі</b><span>Құпия</span></button>
+            <button class="pick" data-value="logs" type="button"><b>Қауіпсіздік журналы</b><span>Шектеулі</span></button>
+          </div>
+          <p class="console-label">3. Әрекетті таңдаңыз</p>
+          <div class="pick-row" data-group="action" style="margin-bottom:24px">
+            <button class="pick on" data-value="read" type="button" style="min-height:64px"><b>Оқу</b></button>
+            <button class="pick" data-value="edit" type="button" style="min-height:64px"><b>Өңдеу</b></button>
+            <button class="pick" data-value="download" type="button" style="min-height:64px"><b>Жүктеп алу</b></button>
+          </div>
+          <button id="check-request" class="go-btn" type="button">Сұрауды тексеру →</button>
+        </section>
+        <section class="console-pane alt">
+          <div class="engine-head"><span class="orb"></span><div><p>Қауіпсіздік қозғалтқышы</p><b>ISO/IEC 27017 саясаты белсенді</b></div><span class="state" id="engine-state">КҮТУ РЕЖИМІ</span></div>
+          <div class="summary" id="request-summary">Қызметкер → Жоба жоспары → Оқу</div>
+          <div class="verify-list">
+            <div class="verify"><span>01</span><div><b>Тіркелгіні растау</b><small>MFA және белсенді сессия</small></div><i>○</i></div>
+            <div class="verify"><span>02</span><div><b>Рөлді тексеру</b><small>Қолданушы міндеттері</small></div><i>○</i></div>
+            <div class="verify"><span>03</span><div><b>Деректі жіктеу</b><small>Ресурс құпиялылығы</small></div><i>○</i></div>
+            <div class="verify"><span>04</span><div><b>Ең аз құқық</b><small>Қажетті деңгейден артық емес</small></div><i>○</i></div>
+            <div class="verify"><span>05</span><div><b>Аудит журналы</b><small>Шешім тіркеледі</small></div><i>○</i></div>
+          </div>
+          <div class="result" id="engine-result"><span>◎</span><p>Параметрлерді таңдап, сұрауды жіберіңіз.</p></div>
+        </section>
+      </div>
+      <div class="note"><span>ISO/IEC 27017</span><p>Бұлттық ортада қолжетімділік рөлге, деректердің жіктелуіне және ең аз құқық қағидасына сай беріледі.</p></div>
+    </section>
+
+    <section class="block">
+      <p class="eyebrow">Есептің қорытынды бөлімі</p>
+      <h2>Бақылау сұрақтары</h2>
+      <div class="qa-list">
+        <article><span>07</span><div><h3>Әдейі бұрмаланған ақпарат қалай аталады?</h3><p>Әдейі бұрмаланған, жалған немесе адастыруға бағытталған ақпарат <b>дезинформация</b> деп аталады.</p></div></article>
+        <article><span>08</span><div><h3>Қолжетімділігі шектелген ақпарат қалай аталады?</h3><p>Қолжетімділігі шектелген ақпарат <b>құпия ақпарат</b> деп аталады; онымен тек уәкілетті тұлғалар жұмыс істей алады.</p></div></article>
+        <article><span>09</span><div><h3>Ақпарат қандай жолдармен алынуы мүмкін?</h3><p>Ақпарат бақылау, тыңдау, өлшеу, құжаттар мен деректерді өңдеу, адамдармен байланыс және техникалық арналар арқылы алынуы мүмкін.</p></div></article>
+        <article><span>10</span><div><h3>Ақпарат қауіпсіздігі қамтамасыз етілетін компьютерлік жүйелер қалай аталады?</h3><p>Ақпарат қауіпсіздігі қамтамасыз етілетін компьютерлік жүйелер <b>қорғалған компьютерлік жүйелер</b> деп аталады.</p></div></article>
+        <article><span>11</span><div><h3>Ақпараттық қауіпсіздік саясаты қандай негізгі құжаттың негізінде жүргізіледі?</h3><p>Ол ұйым басшылығы бекіткен <b>ақпараттық қауіпсіздік саясаты</b> мен оны іске асыру рәсімдерінің негізінде жүргізіледі.</p></div></article>
+      </div>
+      <div class="conclusion"><p class="eyebrow">Қорытынды</p><p>Жұмыс барысында ISO/IEC 27000 сериясының ақпараттық қауіпсіздікті басқарудағы рөлі зерделенді. ISO/IEC 27013 қауіпсіздік пен ІТ-қызметтерді біріктіруге, ISO/IEC TR 27016 қауіпсіздік шараларының экономикалық тиімділігін бағалауға, ал ISO/IEC 27017 бұлттық ортада рөлдік қолжетімділік пен ортақ жауапкершілікті ұйымдастыруға бағытталғаны анықталды. Ақпаратты қорғаудың тиімділігі саясатқа, тәуекелдерді бағалауға, қолжетімділікті басқаруға және тұрақты бақылауға тәуелді.</p></div>
+    </section>
+
+    <a class="lab-link" href="reports.html#lab1"><div><small>Word есебі (.docx)</small><b>№1 есепті оқу немесе жүктеп алу</b></div><i>↗</i></a>
+    <a class="lab-link" href="lab2.html"><div><small>Келесі зертханалық жұмыс</small><b>№2 · Ақпараттық активтерді түгендеу және жіктеу</b></div><i>→</i></a>
+  </div>
+
+  <script type="module" src="labs/lab1.js"></script>
+  <script type="module" src="labs/lab1-ui.js"></script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 // ИИ-көмекші: сайттағы чат сұрақтарын Claude Haiku 5.5-ке жібереді.
-// API кілті тек Netlify баптауларында сақталады (ANTHROPIC_API_KEY), сайт кодында жоқ.
+// Өз Claude API кілті тек Netlify баптауларында сақталады (CLAUDE_API_KEY), сайт кодында жоқ.
+// ANTHROPIC_API_KEY/ANTHROPIC_BASE_URL әдейі оқылмайды: оларды Netlify AI Gateway өзі қояды,
+// ал біз Netlify кредиттерін емес, өз кілтімізді және тікелей api.anthropic.com-ды қолданамыз.
 import Anthropic from "@anthropic-ai/sdk";
 import KNOWLEDGE from "../lib/knowledge.mjs";
 
@@ -28,7 +30,9 @@ const PAGES = {
 const SYSTEM = `You are «ИИ-көмекші», the assistant on a student website with six lab works for the course «Ақпаратты қорғау жүйелерін жобалау» (Designing information security systems). Author: Мансур Д.К., group СИБ-23-3, Abylkas Saginov Karaganda Technical University; teacher: Шегетаева А.К. All six labs form one through-project about an organisation called «Оқу ұйымы» (an educational organisation) with 12 shared information assets.
 
 How to answer:
-- Reply in the language of the visitor's latest message: Kazakh or Russian (English only if they write in English). If unsure, use Kazakh.
+- Reply in the language of the visitor's latest message: Kazakh or Russian (English only if they write in English). If unsure, use Kazakh. Do not comment on which language you chose.
+- A system message at the end of the conversation names the page the visitor is on. When a question does not name a lab («бұл зертхана», «эта лаба», "this lab", or no lab at all), answer about the lab of that page without asking which lab; on index.html or reports.html, answer about the whole project.
+- There are exactly six labs, №1–№6. Count them correctly.
 - Base every answer on the lab materials below. When the materials do not cover the question, say so in one short sentence, then you may add a brief general explanation and mark it as general knowledge.
 - Be short and concrete: 2–6 sentences or a short list, unless the visitor asks for more detail. Quote numbers, asset IDs (A01…A12), zones and names exactly as in the materials.
 - Point to the right page with a relative markdown link, for example [№3 зертхана](lab3.html) or [№5 есеп](reports.html#lab5). Only these pages exist: index.html, lab1.html, lab2.html, lab3.html, lab4.html, lab5.html, lab6.html, reports.html.
@@ -41,7 +45,7 @@ Lab materials (texts of the six reports):
 
 ${KNOWLEDGE}`;
 
-const client = new Anthropic(); // ANTHROPIC_API_KEY ортадан оқылады
+let client = null; // кілт берілгенде ғана жасалады (кілтсіз SDK конструкторы қате лақтырады)
 const hits = new Map(); // IP → уақыт белгілері (тек осы функция данасының жадында)
 
 const TEXT = {
@@ -50,16 +54,19 @@ const TEXT = {
   rate: "Сұрау тым жиі жіберілді. Бірнеше минуттан кейін қайталаңыз.",
   bad: "Сұрау дұрыс емес.",
   long: "Хабарлама тым ұзын. Қысқартып жазыңыз.",
-  config: "Сервер әлі бапталмаған: ANTHROPIC_API_KEY жоқ.",
-  key: "Сервердегі API кілті жарамсыз (ANTHROPIC_API_KEY).",
+  config: "Сервер әлі бапталмаған: CLAUDE_API_KEY жоқ.",
+  key: "Сервердегі API кілті жарамсыз (CLAUDE_API_KEY).",
   busy: "ИИ қазір бос емес. Сәлден соң қайталаңыз.",
   refusal: "Бұл сұраққа жауап бере алмаймын. Сұрақты басқаша қойып көріңіз.",
   cut: "…\n\n(Жауап ұзын болып кетті, қысқарақ сұрап көріңіз.)",
   fail: "Қате шықты. Кейінірек қайталаңыз.",
 };
 
-function corsHeaders(origin) {
-  if (!ORIGINS.has(origin)) return {};
+// Рұқсат: тізімдегі сайттар және функция орналасқан сайттың өзі (Netlify-дағы аты қандай болса да)
+const allowed = (origin, req) => ORIGINS.has(origin) || origin === new URL(req.url).origin;
+
+function corsHeaders(origin, req) {
+  if (!allowed(origin, req)) return {};
   return {
     "Access-Control-Allow-Origin": origin,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -105,11 +112,13 @@ function cleanHistory(raw) {
 
 export default async (req, context) => {
   const origin = req.headers.get("origin") || "";
-  const cors = corsHeaders(origin);
+  const cors = corsHeaders(origin, req);
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method !== "POST") return reply(405, TEXT.method, cors);
-  if (!ORIGINS.has(origin)) return reply(403, TEXT.origin, cors);
-  if (!process.env.ANTHROPIC_API_KEY) return reply(500, TEXT.config, cors);
+  if (!allowed(origin, req)) return reply(403, TEXT.origin, cors);
+  const apiKey = process.env.CLAUDE_API_KEY?.trim();
+  if (!apiKey) return reply(500, TEXT.config, cors);
+  client ??= new Anthropic({ apiKey, baseURL: "https://api.anthropic.com" });
   if (rateLimited(context?.ip || req.headers.get("x-nf-client-connection-ip") || "unknown")) {
     return reply(429, TEXT.rate, cors);
   }

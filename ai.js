@@ -11,11 +11,15 @@ const STORE = 'pszi-ai-chat';
 const MAX_TURNS = 16;
 const MAX_CHARS = 1500;
 
-const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+// Netlify беттерді .html-сіз ашады (/lab5), GitHub Pages — /lab5.html: екеуін де бір атқа келтіреміз
+const last = decodeURIComponent(location.pathname.replace(/\/+$/, '').split('/').pop() || '').toLowerCase();
+const KNOWN = ['index', 'lab1', 'lab2', 'lab3', 'lab4', 'lab5', 'lab6', 'reports'];
+const base = last.replace(/\.html?$/, '');
+const page = (KNOWN.includes(base) ? base : 'index') + '.html'; // қалтаның түбірі (/ немесе /pszi-labs/) — басты бет
 const labNo = (page.match(/^lab([1-6])\.html$/) || [])[1];
 
 const CHIPS = labNo
-  ? ['Бұл зертхананың мақсаты қандай?', 'Негізгі нәтижесін қысқаша түсіндір', 'Бақылау сұрақтарына жауап бер']
+  ? ['Бұл зертхананың мақсаты қандай?', 'Бұл зертхананың негізгі нәтижесі қандай?', 'Бұл зертхананың бақылау сұрақтарына жауап бер']
   : ['Алты зертхана не туралы?', '«Оқу ұйымының» 12 активі қандай?', 'CIA үштігі деген не?'];
 
 let history = load();

@@ -1,5 +1,5 @@
 # Netlify: сайт make_netlify.py арқылы жиналады, ИИ-көмекші netlify/functions/ask.mjs ішінде.
-# API кілтін мұнда жазбаңыз: Netlify → Site configuration → Environment variables → ANTHROPIC_API_KEY.
+# API кілтін мұнда жазбаңыз: Netlify → Site configuration → Environment variables → CLAUDE_API_KEY.
 [build]
   command = "python3 make_netlify.py"
   publish = "netlify-deploy"

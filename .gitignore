@@ -42,3 +42,7 @@ style.css
 video-scroll.css
 morph.js
 parallax.js
+
+# Node және Netlify CLI
+node_modules/
+.netlify/

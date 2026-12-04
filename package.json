@@ -1,0 +1,12 @@
+{
+  "name": "pszi-labs",
+  "private": true,
+  "type": "module",
+  "description": "Ақпаратты қорғау жүйелерін жобалау: сайт, есептер және ИИ-көмекші (Netlify функциясы)",
+  "scripts": {
+    "knowledge": "python tools/build_ai_knowledge.py"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}
